@@ -1,0 +1,6 @@
+{
+  "cmake.configurePreset": "windows-vs",
+  "cmake.buildPreset": "windows-vs",
+  "cmake.sourceDirectory": "${workspaceFolder}",
+  "cmake.buildDirectory": "${workspaceFolder}/build"
+}

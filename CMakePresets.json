@@ -1,0 +1,61 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}"
+    },
+    {
+      "name": "portable",
+      "displayName": "Portable Default",
+      "description": "Configure JohtoEngine with Ninja Multi-Config on any supported OS.",
+      "inherits": "base",
+      "generator": "Ninja Multi-Config"
+    },
+    {
+      "name": "windows-vs",
+      "displayName": "Windows Visual Studio",
+      "description": "Configure JohtoEngine on Windows with Visual Studio 2022.",
+      "inherits": "base",
+      "generator": "Visual Studio 17 2022",
+      "environment": {
+        "SSL_CERT_FILE": "C:/Program Files/Git/usr/ssl/cert.pem"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "unix-makefiles",
+      "displayName": "Unix Makefiles",
+      "description": "Configure JohtoEngine on Linux or macOS with Unix Makefiles.",
+      "inherits": "base",
+      "generator": "Unix Makefiles",
+      "condition": {
+        "type": "notEquals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "portable",
+      "configurePreset": "portable"
+    },
+    {
+      "name": "windows-vs",
+      "configurePreset": "windows-vs",
+      "environment": {
+        "SSL_CERT_FILE": "C:/Program Files/Git/usr/ssl/cert.pem"
+      }
+    },
+    {
+      "name": "unix-makefiles",
+      "configurePreset": "unix-makefiles"
+    }
+  ]
+}
