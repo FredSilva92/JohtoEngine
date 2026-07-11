@@ -1,22 +1,18 @@
 # JohtoEngine
 
-Minimal C++ project scaffolded with CMake, SDL2, GLAD, and GLM.
-
-## Prerequisites
-
-Set `VCPKG_ROOT` to your vcpkg installation path.
+JohtoEngine is being organized as a reusable engine library plus a separate Sandbox executable.
 
 ## Build
 
 ```bash
-cmake --preset windows-vs-vcpkg
-cmake --build --preset windows-vs-vcpkg --config Debug
+cmake --preset windows-vs
+cmake --build --preset windows-vs --config Debug
 ```
 
 ## Run
 
 ```bash
-build/windows-vs-vcpkg/bin/Debug/johtoengine.exe
+build/windows-vs/bin/Debug/johtoengine.exe
 ```
 
-On Windows with Visual Studio presets, binaries are generated under `build/windows-vs-vcpkg/bin/Debug` or `build/windows-vs-vcpkg/bin/Release`.
+The engine code now lives under `Engine/Core`, while the runnable application lives under `Sandbox`.

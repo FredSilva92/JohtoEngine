@@ -1,5 +1,6 @@
 #pragma once
-#include "Window.h"
+
+#include "JohtoEngine/Core/Window.h"
 
 class Engine
 {

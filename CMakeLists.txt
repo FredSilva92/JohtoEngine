@@ -12,20 +12,6 @@ set(SDL2_TARGET SDL2::SDL2)
 set(GLAD_TARGET glad::glad)
 set(GLM_TARGET glm::glm)
 
-add_executable(johtoengine
-    src/main.cpp
-    src/Core/Engine.cpp
-    src/Core/Window.cpp
-)
-
-set_target_properties(johtoengine PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
-    RUNTIME_OUTPUT_DIRECTORY_DEBUG "${CMAKE_BINARY_DIR}/bin/Debug"
-    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_BINARY_DIR}/bin/Release"
-    RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO "${CMAKE_BINARY_DIR}/bin/RelWithDebInfo"
-    RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL "${CMAKE_BINARY_DIR}/bin/MinSizeRel"
-)
-
 if(JOHTOENGINE_USE_FETCHCONTENT)
     include(FetchContent)
 
@@ -67,29 +53,5 @@ if(NOT JOHTOENGINE_USE_FETCHCONTENT)
     find_package(glm CONFIG REQUIRED)
 endif()
 
-target_link_libraries(johtoengine
-    PRIVATE
-        ${SDL2_TARGET}
-        ${GLAD_TARGET}
-        ${GLM_TARGET}
-)
-
-target_compile_options(johtoengine
-    PRIVATE
-        $<$<CXX_COMPILER_ID:MSVC>:/W4 /permissive->
-        $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic>
-)
-
-target_compile_definitions(johtoengine
-    PRIVATE
-        SDL_MAIN_HANDLED
-)
-
-if(WIN32)
-    add_custom_command(TARGET johtoengine POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            $<TARGET_RUNTIME_DLLS:johtoengine>
-            $<TARGET_FILE_DIR:johtoengine>
-        COMMAND_EXPAND_LISTS
-    )
-endif()
+add_subdirectory(Engine)
+add_subdirectory(Sandbox)
