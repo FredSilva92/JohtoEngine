@@ -2,16 +2,18 @@
 
 #include "JohtoEngine/Core/Window.h"
 
-class Engine
-{
-    public:
-        Engine();
-        ~Engine();
+namespace JohtoEngine::Core {
+    class Engine
+    {
+        public:
+            Engine();
+            ~Engine();
 
-        bool Initialize();
+            bool Initialize();
 
-        void Run();
+            void Run();
 
-    private:
-        Window m_window;
-};
+        private:
+            Window m_window;
+    };
+}
