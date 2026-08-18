@@ -14,6 +14,7 @@ target_include_directories(johtoengine_core
 target_link_libraries(johtoengine_core
     PUBLIC
         ${SDL2_TARGET}
+        johtoengine_rendering
     PRIVATE
         ${GLAD_TARGET}
         ${GLM_TARGET}

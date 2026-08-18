@@ -5,6 +5,8 @@
 #include <SDL.h>
 #include <glad/glad.h>
 
+#include "JohtoEngine/Rendering/Renderer.h"
+
 namespace JohtoEngine::Core {
     Engine::Engine()
     {
@@ -34,7 +36,7 @@ namespace JohtoEngine::Core {
             return false;
         }
 
-        glViewport(0, 0, 1280, 720);
+        m_renderer.setViewport(0, 0, 1280, 720);
 
         std::cout << "OpenGL Version: "
                 << glGetString(GL_VERSION)
@@ -49,8 +51,8 @@ namespace JohtoEngine::Core {
         {
             m_window.PollEvents();
 
-            glClearColor(1.0f, 0.0f, 1.0f, 0.1f);
-            glClear(GL_COLOR_BUFFER_BIT);
+            m_renderer.setClearColor(1.0f, 0.0f, 1.0f, 0.1f);
+            m_renderer.clear();
 
             m_window.SwapBuffers();
         }

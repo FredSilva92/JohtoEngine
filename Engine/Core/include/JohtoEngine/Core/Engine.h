@@ -1,6 +1,7 @@
 #pragma once
 
 #include "JohtoEngine/Core/Window.h"
+#include "JohtoEngine/Rendering/Renderer.h"
 
 namespace JohtoEngine::Core {
     class Engine
@@ -15,5 +16,6 @@ namespace JohtoEngine::Core {
 
         private:
             Window m_window;
+            Rendering::Renderer m_renderer;
     };
 }

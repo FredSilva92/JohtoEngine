@@ -5,8 +5,8 @@ namespace JohtoEngine::Rendering
     class Renderer
     {
         public:
-            static void SetViewport(int x, int y, int width, int height);
-            static void SetClearColor(float red, float green, float blue, float alpha);
-            static void Clear();
+            void setViewport(int x, int y, int width, int height);
+            void setClearColor(float red, float green, float blue, float alpha);
+            void clear();
     };
 }

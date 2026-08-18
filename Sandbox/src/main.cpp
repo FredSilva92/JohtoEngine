@@ -1,5 +1,7 @@
 #include "JohtoEngine/Core/Engine.h"
 
+using JohtoEngine::Core::Engine;
+
 int main()
 {
     Engine engine;

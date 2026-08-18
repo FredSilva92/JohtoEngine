@@ -40,6 +40,32 @@
             "problemMatcher": []
         },
         {
+            "label": "configure-macos",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--preset",
+                "unix-makefiles-debug"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "build-debug-macos",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "--preset",
+                "unix-makefiles-debug"
+            ],
+            "dependsOn": "configure-macos",
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": []
+        },
+        {
             "type": "cppbuild",
             "label": "C/C++: g++.exe build active file",
             "command": "C:\\msys64\\mingw64\\bin\\g++.exe",

@@ -4,7 +4,10 @@
     {
       "name": "base",
       "hidden": true,
-      "binaryDir": "${sourceDir}/build/${presetName}"
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_POLICY_VERSION_MINIMUM": "3.5"
+      }
     },
     {
       "name": "portable",
@@ -39,6 +42,15 @@
         "lhs": "${hostSystemName}",
         "rhs": "Windows"
       }
+    },
+    {
+      "name": "unix-makefiles-debug",
+      "displayName": "Unix Makefiles Debug",
+      "description": "Configure JohtoEngine for a Debug build on Linux or macOS.",
+      "inherits": "unix-makefiles",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
     }
   ],
   "buildPresets": [
@@ -56,6 +68,10 @@
     {
       "name": "unix-makefiles",
       "configurePreset": "unix-makefiles"
+    },
+    {
+      "name": "unix-makefiles-debug",
+      "configurePreset": "unix-makefiles-debug"
     }
   ]
 }
