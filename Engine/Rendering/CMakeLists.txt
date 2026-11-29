@@ -3,6 +3,7 @@ add_library(johtoengine_rendering)
 target_sources(johtoengine_rendering
     PRIVATE
         src/Renderer.cpp
+        src/Shader.cpp
         src/VertexArray.cpp
         src/VertexBuffer.cpp
         src/IndexBuffer.cpp

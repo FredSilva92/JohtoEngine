@@ -51,7 +51,7 @@ namespace JohtoEngine::Core {
         {
             m_window.PollEvents();
 
-            m_renderer.setClearColor(1.0f, 0.0f, 1.0f, 0.1f);
+            m_renderer.setClearColor(1.0f, 0.5f, 1.0f, 0.1f);
             m_renderer.clear();
 
             m_window.SwapBuffers();

@@ -16,7 +16,7 @@ namespace JohtoEngine::Rendering {
 
         private:
 
-            void AddShader(const std::string& vertexPath, const std::string& fragmentPath);
+            void CreateProgram(const std::string& vertexPath, const std::string& fragmentPath);
             void Compile(const std::string& vertexSource, const std::string& fragmentSource);
             GLuint m_id;
     };
