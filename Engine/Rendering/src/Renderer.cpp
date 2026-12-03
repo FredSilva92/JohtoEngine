@@ -2,6 +2,9 @@
 
 #include <glad/glad.h>
 
+#include "JohtoEngine/Rendering/Shader.h"
+#include "JohtoEngine/Rendering/VertexArray.h"
+
 namespace JohtoEngine::Rendering
 {
     void Renderer::setViewport(int x, int y, int width, int height)
@@ -17,5 +20,15 @@ namespace JohtoEngine::Rendering
     void Renderer::clear()
     {
         glClear(GL_COLOR_BUFFER_BIT);
+    }
+
+    void Renderer::Draw(const VertexArray& vertexArray,
+                        const Shader& shader,
+                        GLsizei vertexCount)
+    {
+        shader.Use();
+        vertexArray.Bind();
+        glDrawArrays(GL_TRIANGLES, 0, vertexCount);
+        VertexArray::Unbind();
     }
 }

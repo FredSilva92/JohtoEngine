@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstddef>
+
 #include <glad/glad.h>
 
 namespace JohtoEngine::Rendering
@@ -19,9 +21,16 @@ namespace JohtoEngine::Rendering
             void Bind() const;
             static void Unbind();
 
+            void SetAttributePointer(
+                GLuint index,
+                GLint size,
+                GLenum type,
+                GLsizei stride,
+                std::size_t offset) const;
+
             GLuint GetId() const;
 
         private:
-            GLuint m_id;
+            mutable GLuint m_id;
     };
 }

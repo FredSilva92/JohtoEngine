@@ -1,10 +1,43 @@
 #include "JohtoEngine/Core/Window.h"
 
-#include <iostream>
+#include <string>
 
 #include <glad/glad.h>
 
+#include "JohtoEngine/Core/Log.h"
+
 namespace JohtoEngine::Core {
+    namespace
+    {
+        Key MapKey(SDL_Scancode scancode)
+        {
+            switch (scancode)
+            {
+                case SDL_SCANCODE_ESCAPE:
+                    return Key::Escape;
+                case SDL_SCANCODE_A:
+                    return Key::A;
+                case SDL_SCANCODE_D:
+                    return Key::D;
+                case SDL_SCANCODE_W:
+                    return Key::W;
+                case SDL_SCANCODE_S:
+                    return Key::S;
+                default:
+                    return Key::Escape;
+            }
+        }
+
+        bool IsSupportedKey(SDL_Scancode scancode)
+        {
+            return scancode == SDL_SCANCODE_ESCAPE ||
+                   scancode == SDL_SCANCODE_A ||
+                   scancode == SDL_SCANCODE_D ||
+                   scancode == SDL_SCANCODE_W ||
+                   scancode == SDL_SCANCODE_S;
+        }
+    }
+
     Window::Window()
         : m_window(nullptr),
         m_context(nullptr),
@@ -38,7 +71,7 @@ namespace JohtoEngine::Core {
 
         if (!m_window)
         {
-            std::cerr << SDL_GetError() << std::endl;
+            LOG_ERROR(std::string("Failed to create SDL window: ") + SDL_GetError());
             return false;
         }
 
@@ -46,16 +79,17 @@ namespace JohtoEngine::Core {
 
         if (!m_context)
         {
-            std::cerr << SDL_GetError() << std::endl;
+            LOG_ERROR(std::string("Failed to create OpenGL context: ") + SDL_GetError());
             return false;
         }
 
+        LOG_INFO("SDL window and OpenGL context created.");
         SDL_GL_SetSwapInterval(1);
 
         return true;
     }
 
-    void Window::PollEvents()
+    void Window::PollEvents(Input& input)
     {
         SDL_Event event;
 
@@ -66,6 +100,27 @@ namespace JohtoEngine::Core {
                 case SDL_QUIT:
                     m_shouldClose = true;
                     break;
+
+                case SDL_KEYDOWN:
+                    if (!event.key.repeat)
+                    {
+                        const SDL_Scancode scancode = event.key.keysym.scancode;
+                        if (IsSupportedKey(scancode))
+                        {
+                            input.SetKeyState(MapKey(scancode), true);
+                        }
+                    }
+                    break;
+
+                case SDL_KEYUP:
+                {
+                    const SDL_Scancode scancode = event.key.keysym.scancode;
+                    if (IsSupportedKey(scancode))
+                    {
+                        input.SetKeyState(MapKey(scancode), false);
+                    }
+                    break;
+                }
 
                 case SDL_WINDOWEVENT:
 
@@ -86,6 +141,11 @@ namespace JohtoEngine::Core {
     void Window::SwapBuffers()
     {
         SDL_GL_SwapWindow(m_window);
+    }
+
+    void Window::RequestClose()
+    {
+        m_shouldClose = true;
     }
 
     bool Window::ShouldClose() const

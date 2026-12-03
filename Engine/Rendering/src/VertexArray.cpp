@@ -1,11 +1,12 @@
 #include "JohtoEngine/Rendering/VertexArray.h"
 
+#include <glad/glad.h>
+
 namespace JohtoEngine::Rendering
 {
     VertexArray::VertexArray()
         : m_id(0)
     {
-        glGenVertexArrays(1, &m_id);
     }
 
     VertexArray::~VertexArray()
@@ -40,12 +41,34 @@ namespace JohtoEngine::Rendering
 
     void VertexArray::Bind() const
     {
+        if (m_id == 0)
+        {
+            glGenVertexArrays(1, &m_id);
+        }
+
         glBindVertexArray(m_id);
     }
 
     void VertexArray::Unbind()
     {
         glBindVertexArray(0);
+    }
+
+    void VertexArray::SetAttributePointer(
+        GLuint index,
+        GLint size,
+        GLenum type,
+        GLsizei stride,
+        std::size_t offset) const
+    {
+        glEnableVertexAttribArray(index);
+        glVertexAttribPointer(
+            index,
+            size,
+            type,
+            GL_FALSE,
+            stride,
+            reinterpret_cast<const void*>(offset));
     }
 
     GLuint VertexArray::GetId() const

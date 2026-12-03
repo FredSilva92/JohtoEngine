@@ -3,6 +3,9 @@ add_library(johtoengine_core)
 target_sources(johtoengine_core
     PRIVATE
         src/Engine.cpp
+        src/Input.cpp
+        src/Log.cpp
+        src/Time.cpp
         src/Window.cpp
 )
 

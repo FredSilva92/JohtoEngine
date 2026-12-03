@@ -5,7 +5,6 @@ namespace JohtoEngine::Rendering
     VertexBuffer::VertexBuffer()
         : m_id(0)
     {
-        glGenBuffers(1, &m_id);
     }
 
     VertexBuffer::VertexBuffer(const void* data, std::size_t size, GLenum usage)
@@ -46,6 +45,11 @@ namespace JohtoEngine::Rendering
 
     void VertexBuffer::Bind() const
     {
+        if (m_id == 0)
+        {
+            glGenBuffers(1, &m_id);
+        }
+
         glBindBuffer(GL_ARRAY_BUFFER, m_id);
     }
 

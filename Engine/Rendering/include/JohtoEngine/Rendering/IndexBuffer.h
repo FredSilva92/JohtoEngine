@@ -28,7 +28,7 @@ namespace JohtoEngine::Rendering
             GLuint GetId() const;
 
         private:
-            GLuint m_id;
+            mutable GLuint m_id;
             GLsizei m_count;
     };
 }

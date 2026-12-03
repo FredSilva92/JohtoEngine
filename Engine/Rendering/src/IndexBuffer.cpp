@@ -6,7 +6,6 @@ namespace JohtoEngine::Rendering
         : m_id(0),
           m_count(0)
     {
-        glGenBuffers(1, &m_id);
     }
 
     IndexBuffer::IndexBuffer(const void* data, std::size_t size, GLsizei count, GLenum usage)
@@ -51,6 +50,11 @@ namespace JohtoEngine::Rendering
 
     void IndexBuffer::Bind() const
     {
+        if (m_id == 0)
+        {
+            glGenBuffers(1, &m_id);
+        }
+
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_id);
     }
 

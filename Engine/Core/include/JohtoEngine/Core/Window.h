@@ -3,6 +3,8 @@
 #include <string>
 #include <SDL.h>
 
+#include "JohtoEngine/Core/Input.h"
+
 namespace JohtoEngine::Core {
     class Window
     {
@@ -12,8 +14,9 @@ namespace JohtoEngine::Core {
 
             bool Create(const std::string& title, int width, int height);
 
-            void PollEvents();
+            void PollEvents(Input& input);
             void SwapBuffers();
+            void RequestClose();
 
             bool ShouldClose() const;
 
