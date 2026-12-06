@@ -6,6 +6,16 @@
 
 namespace JohtoEngine::Rendering
 {
+    struct VertexAttribute
+    {
+        GLuint Index;
+        GLint Size;
+        GLenum Type;
+        GLsizei Stride;
+        std::size_t Offset;
+        GLboolean Normalized;
+    };
+
     class VertexArray
     {
         public:
@@ -21,12 +31,17 @@ namespace JohtoEngine::Rendering
             void Bind() const;
             static void Unbind();
 
+            void EnableAttribute(GLuint index) const;
+            void DisableAttribute(GLuint index) const;
+
             void SetAttributePointer(
                 GLuint index,
                 GLint size,
                 GLenum type,
                 GLsizei stride,
                 std::size_t offset) const;
+
+            void SetAttribute(const VertexAttribute& attribute) const;
 
             GLuint GetId() const;
 

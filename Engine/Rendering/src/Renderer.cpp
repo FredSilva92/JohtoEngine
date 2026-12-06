@@ -2,6 +2,7 @@
 
 #include <glad/glad.h>
 
+#include "JohtoEngine/Rendering/IndexBuffer.h"
 #include "JohtoEngine/Rendering/Shader.h"
 #include "JohtoEngine/Rendering/VertexArray.h"
 
@@ -29,6 +30,19 @@ namespace JohtoEngine::Rendering
         shader.Use();
         vertexArray.Bind();
         glDrawArrays(GL_TRIANGLES, 0, vertexCount);
+        VertexArray::Unbind();
+    }
+
+    void Renderer::DrawIndexed(const VertexArray& vertexArray,
+                               const IndexBuffer& indexBuffer,
+                               const Shader& shader,
+                               GLenum primitive)
+    {
+        shader.Use();
+        vertexArray.Bind();
+        indexBuffer.Bind();
+        glDrawElements(primitive, indexBuffer.GetCount(), GL_UNSIGNED_INT, nullptr);
+        IndexBuffer::Unbind();
         VertexArray::Unbind();
     }
 }

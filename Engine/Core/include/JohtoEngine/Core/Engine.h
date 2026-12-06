@@ -3,6 +3,7 @@
 #include "JohtoEngine/Core/Input.h"
 #include "JohtoEngine/Core/Time.h"
 #include "JohtoEngine/Core/Window.h"
+#include "JohtoEngine/Rendering/IndexBuffer.h"
 #include "JohtoEngine/Rendering/Renderer.h"
 #include "JohtoEngine/Rendering/Shader.h"
 #include "JohtoEngine/Rendering/VertexArray.h"
@@ -27,5 +28,6 @@ namespace JohtoEngine::Core {
             Rendering::Shader m_triangleShader;
             Rendering::VertexArray m_triangleVertexArray;
             Rendering::VertexBuffer m_triangleVertexBuffer;
+            Rendering::IndexBuffer m_triangleIndexBuffer;
     };
 }

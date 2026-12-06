@@ -17,7 +17,6 @@ target_include_directories(johtoengine_rendering
 target_link_libraries(johtoengine_rendering
     PUBLIC
         ${GLAD_TARGET}
-    PRIVATE
         ${GLM_TARGET}
 )
 

@@ -54,6 +54,16 @@ namespace JohtoEngine::Rendering
         glBindVertexArray(0);
     }
 
+    void VertexArray::EnableAttribute(GLuint index) const
+    {
+        glEnableVertexAttribArray(index);
+    }
+
+    void VertexArray::DisableAttribute(GLuint index) const
+    {
+        glDisableVertexAttribArray(index);
+    }
+
     void VertexArray::SetAttributePointer(
         GLuint index,
         GLint size,
@@ -61,7 +71,7 @@ namespace JohtoEngine::Rendering
         GLsizei stride,
         std::size_t offset) const
     {
-        glEnableVertexAttribArray(index);
+        EnableAttribute(index);
         glVertexAttribPointer(
             index,
             size,
@@ -69,6 +79,18 @@ namespace JohtoEngine::Rendering
             GL_FALSE,
             stride,
             reinterpret_cast<const void*>(offset));
+    }
+
+    void VertexArray::SetAttribute(const VertexAttribute& attribute) const
+    {
+        EnableAttribute(attribute.Index);
+        glVertexAttribPointer(
+            attribute.Index,
+            attribute.Size,
+            attribute.Type,
+            attribute.Normalized,
+            attribute.Stride,
+            reinterpret_cast<const void*>(attribute.Offset));
     }
 
     GLuint VertexArray::GetId() const

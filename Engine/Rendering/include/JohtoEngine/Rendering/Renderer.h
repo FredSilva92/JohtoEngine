@@ -6,6 +6,7 @@ namespace JohtoEngine::Rendering
 {
     class Shader;
     class VertexArray;
+    class IndexBuffer;
 
     class Renderer
     {
@@ -17,5 +18,10 @@ namespace JohtoEngine::Rendering
             void Draw(const VertexArray& vertexArray,
                       const Shader& shader,
                       GLsizei vertexCount);
+
+            void DrawIndexed(const VertexArray& vertexArray,
+                             const IndexBuffer& indexBuffer,
+                             const Shader& shader,
+                             GLenum primitive = GL_TRIANGLES);
     };
 }

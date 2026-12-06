@@ -48,7 +48,7 @@ namespace JohtoEngine::Core {
                 "Assets/Shaders/Triangle.vert",
                 "Assets/Shaders/Triangle.frag"))
         {
-            LOG_ERROR("Failed to load triangle shaders.");
+            LOG_ERROR("Failed to load triangle shaders: " + m_triangleShader.GetLastError());
             return false;
         }
 
@@ -58,18 +58,30 @@ namespace JohtoEngine::Core {
              0.5f, -0.5f, 0.0f,
         };
 
+        const unsigned int triangleIndices[] = {
+            0, 1, 2,
+        };
+
         m_triangleVertexArray.Bind();
         m_triangleVertexBuffer.SetData(
             triangleVertices,
             sizeof(triangleVertices));
-        m_triangleVertexArray.SetAttributePointer(
-            0,
-            3,
-            GL_FLOAT,
-            3 * static_cast<GLsizei>(sizeof(float)),
-            0);
-        Rendering::VertexArray::Unbind();
+        m_triangleIndexBuffer.SetData(
+            triangleIndices,
+            sizeof(triangleIndices),
+            3);
+        m_triangleVertexArray.SetAttribute(
+            Rendering::VertexAttribute{
+                0,
+                3,
+                GL_FLOAT,
+                3 * static_cast<GLsizei>(sizeof(float)),
+                0,
+                GL_FALSE,
+            });
+        Rendering::IndexBuffer::Unbind();
         Rendering::VertexBuffer::Unbind();
+        Rendering::VertexArray::Unbind();
 
         return true;
     }
@@ -93,7 +105,7 @@ namespace JohtoEngine::Core {
 
             m_renderer.setClearColor(0.05f, 0.05f, 0.08f, 1.0f);
             m_renderer.clear();
-            m_renderer.Draw(m_triangleVertexArray, m_triangleShader, 3);
+            m_renderer.DrawIndexed(m_triangleVertexArray, m_triangleIndexBuffer, m_triangleShader);
 
             m_window.SwapBuffers();
         }
