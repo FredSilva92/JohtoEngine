@@ -153,6 +153,26 @@ namespace JohtoEngine::Core {
         return m_shouldClose;
     }
 
+    int Window::GetWidth() const
+    {
+        int width = 0;
+        if (m_window)
+        {
+            SDL_GetWindowSize(m_window, &width, nullptr);
+        }
+        return width;
+    }
+
+    int Window::GetHeight() const
+    {
+        int height = 0;
+        if (m_window)
+        {
+            SDL_GetWindowSize(m_window, nullptr, &height);
+        }
+        return height;
+    }
+
     SDL_Window* Window::GetSDLWindow() const
     {
         return m_window;

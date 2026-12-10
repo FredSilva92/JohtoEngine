@@ -7,6 +7,8 @@ target_sources(johtoengine_rendering
         src/VertexArray.cpp
         src/VertexBuffer.cpp
         src/IndexBuffer.cpp
+        src/Transform.cpp
+        src/Camera.cpp
 )
 
 target_include_directories(johtoengine_rendering

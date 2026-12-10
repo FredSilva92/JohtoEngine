@@ -2,6 +2,7 @@
 
 #include <string>
 
+#include <glm/glm.hpp>
 #include <SDL.h>
 #include <glad/glad.h>
 
@@ -41,6 +42,13 @@ namespace JohtoEngine::Core {
 
         m_renderer.setViewport(0, 0, 1280, 720);
 
+        const float fovRadians = glm::radians(45.0f);
+        m_camera = Rendering::Camera(fovRadians, 1280.0f / 720.0f, 0.1f, 100.0f);
+        m_camera.SetPosition(glm::vec3(0.0f, 0.0f, 3.0f));
+
+        m_transform = Rendering::Transform();
+        m_transform.SetPosition(glm::vec3(0.0f, 0.0f, 0.0f));
+
         LOG_INFO(std::string("OpenGL version: ") +
                  reinterpret_cast<const char*>(glGetString(GL_VERSION)));
 
@@ -52,24 +60,26 @@ namespace JohtoEngine::Core {
             return false;
         }
 
-        const float triangleVertices[] = {
-             0.0f,  0.5f, 0.0f,
+        const float rectangleVertices[] = {
             -0.5f, -0.5f, 0.0f,
              0.5f, -0.5f, 0.0f,
+             0.5f,  0.5f, 0.0f,
+            -0.5f,  0.5f, 0.0f,
         };
 
-        const unsigned int triangleIndices[] = {
+        const unsigned int rectangleIndices[] = {
             0, 1, 2,
+            2, 3, 0,
         };
 
         m_triangleVertexArray.Bind();
         m_triangleVertexBuffer.SetData(
-            triangleVertices,
-            sizeof(triangleVertices));
+            rectangleVertices,
+            sizeof(rectangleVertices));
         m_triangleIndexBuffer.SetData(
-            triangleIndices,
-            sizeof(triangleIndices),
-            3);
+            rectangleIndices,
+            sizeof(rectangleIndices),
+            6);
         m_triangleVertexArray.SetAttribute(
             Rendering::VertexAttribute{
                 0,
@@ -100,11 +110,30 @@ namespace JohtoEngine::Core {
                 m_window.RequestClose();
             }
 
+            int windowWidth = m_window.GetWidth();
+            int windowHeight = m_window.GetHeight();
+
+            if (windowWidth > 0 && windowHeight > 0)
+            {
+                float aspectRatio = static_cast<float>(windowWidth) / static_cast<float>(windowHeight);
+                m_camera.SetAspectRatio(aspectRatio);
+                m_renderer.setViewport(0, 0, windowWidth, windowHeight);
+            }
+
             const float deltaTime = m_time.GetDeltaSeconds();
-            (void)deltaTime;
+            //m_transform.Rotate(glm::vec3(0.0f, deltaTime * 0.5f, 0.0f));
+            m_transform.Rotate(glm::vec3(0.0f, 0.0f, deltaTime * 0.5f));
+
+            const glm::mat4 model = m_transform.GetModelMatrix();
+            const glm::mat4 view = m_camera.GetViewMatrix();
+            const glm::mat4 projection = m_camera.GetProjectionMatrix();
+            const glm::mat4 mvp = projection * view * model;
 
             m_renderer.setClearColor(0.05f, 0.05f, 0.08f, 1.0f);
             m_renderer.clear();
+
+            m_triangleShader.Use();
+            m_triangleShader.SetUniform("u_MVP", mvp);
             m_renderer.DrawIndexed(m_triangleVertexArray, m_triangleIndexBuffer, m_triangleShader);
 
             m_window.SwapBuffers();

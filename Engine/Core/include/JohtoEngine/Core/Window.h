@@ -20,6 +20,9 @@ namespace JohtoEngine::Core {
 
             bool ShouldClose() const;
 
+            int GetWidth() const;
+            int GetHeight() const;
+
             SDL_Window* GetSDLWindow() const;
             SDL_GLContext GetContext() const;
 

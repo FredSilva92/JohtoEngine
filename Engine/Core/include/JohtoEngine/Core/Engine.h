@@ -3,9 +3,11 @@
 #include "JohtoEngine/Core/Input.h"
 #include "JohtoEngine/Core/Time.h"
 #include "JohtoEngine/Core/Window.h"
+#include "JohtoEngine/Rendering/Camera.h"
 #include "JohtoEngine/Rendering/IndexBuffer.h"
 #include "JohtoEngine/Rendering/Renderer.h"
 #include "JohtoEngine/Rendering/Shader.h"
+#include "JohtoEngine/Rendering/Transform.h"
 #include "JohtoEngine/Rendering/VertexArray.h"
 #include "JohtoEngine/Rendering/VertexBuffer.h"
 
@@ -29,5 +31,7 @@ namespace JohtoEngine::Core {
             Rendering::VertexArray m_triangleVertexArray;
             Rendering::VertexBuffer m_triangleVertexBuffer;
             Rendering::IndexBuffer m_triangleIndexBuffer;
+            Rendering::Camera m_camera;
+            Rendering::Transform m_transform;
     };
 }
