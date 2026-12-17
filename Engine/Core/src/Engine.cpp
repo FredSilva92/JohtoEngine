@@ -41,6 +41,8 @@ namespace JohtoEngine::Core {
         }
 
         m_renderer.setViewport(0, 0, 1280, 720);
+        glEnable(GL_DEPTH_TEST);
+        glDepthFunc(GL_LESS);
 
         const float fovRadians = glm::radians(45.0f);
         m_camera = Rendering::Camera(fovRadians, 1280.0f / 720.0f, 0.1f, 100.0f);
@@ -60,26 +62,34 @@ namespace JohtoEngine::Core {
             return false;
         }
 
-        const float rectangleVertices[] = {
-            -0.5f, -0.5f, 0.0f,
-             0.5f, -0.5f, 0.0f,
-             0.5f,  0.5f, 0.0f,
-            -0.5f,  0.5f, 0.0f,
+        const float cubeVertices[] = {
+            -0.5f, -0.5f, -0.5f,
+             0.5f, -0.5f, -0.5f,
+             0.5f,  0.5f, -0.5f,
+            -0.5f,  0.5f, -0.5f,
+            -0.5f, -0.5f,  0.5f,
+             0.5f, -0.5f,  0.5f,
+             0.5f,  0.5f,  0.5f,
+            -0.5f,  0.5f,  0.5f,
         };
 
-        const unsigned int rectangleIndices[] = {
-            0, 1, 2,
-            2, 3, 0,
+        const unsigned int cubeIndices[] = {
+             0, 1, 2,  2, 3, 0,
+             4, 7, 6,  6, 5, 4,
+             0, 4, 5,  5, 1, 0,
+             3, 2, 6,  6, 7, 3,
+             0, 3, 7,  7, 4, 0,
+             1, 5, 6,  6, 2, 1,
         };
 
         m_triangleVertexArray.Bind();
         m_triangleVertexBuffer.SetData(
-            rectangleVertices,
-            sizeof(rectangleVertices));
+            cubeVertices,
+            sizeof(cubeVertices));
         m_triangleIndexBuffer.SetData(
-            rectangleIndices,
-            sizeof(rectangleIndices),
-            6);
+            cubeIndices,
+            sizeof(cubeIndices),
+            36);
         m_triangleVertexArray.SetAttribute(
             Rendering::VertexAttribute{
                 0,
@@ -105,7 +115,7 @@ namespace JohtoEngine::Core {
 
             m_window.PollEvents(m_input);
 
-            if (m_input.IsKeyPressed(Key::Escape))
+            if (m_input.IsKeyDown(Key::Escape))
             {
                 m_window.RequestClose();
             }
@@ -121,8 +131,7 @@ namespace JohtoEngine::Core {
             }
 
             const float deltaTime = m_time.GetDeltaSeconds();
-            //m_transform.Rotate(glm::vec3(0.0f, deltaTime * 0.5f, 0.0f));
-            m_transform.Rotate(glm::vec3(0.0f, 0.0f, deltaTime * 0.5f));
+            m_transform.Rotate(glm::vec3(deltaTime * 0.5f, deltaTime * 0.5f, 0.0f));
 
             const glm::mat4 model = m_transform.GetModelMatrix();
             const glm::mat4 view = m_camera.GetViewMatrix();
