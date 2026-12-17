@@ -1,7 +1,43 @@
-/build
-/out
-/CMakeFiles
-/CMakeCache.txt
-/cmake-build-debug
-/cmake-build-release
+# Build directories
+/build/
+/out/
+/cmake-build-debug/
+/cmake-build-release/
+/cmake-build-relwithdebinfo/
+/bin/
+
+# CMake files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+*.cmake
+
+# Compilation artifacts
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.lib
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Generated files
 compile_commands.json
+.clang_format
+
+# Dependencies (if using local package managers)
+/conan/
+/vcpkg_installed/
+
+# OS-specific
+.DS_Store
+Thumbs.db
